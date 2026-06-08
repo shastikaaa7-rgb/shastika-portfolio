@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shastika Timilsina | Portfolio</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+      }
+
+      body {
+        background-color: #121214;
+        color: #e2e8f0;
+        line-height: 1.6;
+      }
+
+      .highlight {
+        color: #bc92d9;
+      }
+
+      header {
+        background-color: #1a1a1e;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 10%;
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 100;
+        border-bottom: 2px solid #252529;
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: bold;
+        color: #bc92d9;
+      }
+
+      nav a {
+        color: #e2e8f0;
+        text-decoration: none;
+        margin-left: 20px;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      nav a:hover {
+        color: #bc92d9;
+      }
+
+      section {
+        min-height: 100vh;
+        padding: 120px 10% 60px 10%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      #about {
+        padding-top: 140px; 
+        text-align: center; 
+        max-width: 800px;   
+        margin: 0 auto;     
+        display: block;     
+      }
+
+      #about h1 {
+        font-size: 45px;
+        margin-bottom: 15px;
+        line-height: 1.2;
+      }
+
+      #about h3 {
+        font-size: 22px;
+        color: #a0aec0;
+        margin-bottom: 20px;
+      }
+
+      #about p {
+        color: #cbd5e0;
+        font-size: 18px;
+        margin-bottom: 30px;
+      }
+
+      .profile-image-box {
+        margin-top: 40px; 
+      }
+
+      /* Fixed section titles being too small */
+      .section-title {
+        text-align: center;
+        font-size: 36px; /* Increased from base size for prominence */
+        font-weight: bold;
+        letter-spacing: 0.5px;
+      }
+      
+      .title-line {
+        width: 60px;
+        height: 4px;
+        background-color: #bc92d9;
+        border-radius: 2px;
+        margin: 12px auto 45px auto; 
+        border: none; 
+      }
+
+      .profile-img {
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #bc92d9;
+        box-shadow: 0 8px 25px rgba(188, 146, 217, 0.2);
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+      }
+
+      .profile-img:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(188, 146, 217, 0.35);
+      }
+
+      .button {
+        display: inline-block;
+        background-color: #bc92d9;
+        color: #121214;
+        padding: 14px 35px;
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 5px;
+        font-size: 16px;
+        border: none; 
+        cursor: pointer; 
+        transition: background-color 0.3s ease, transform 0.2s ease, color 0.3s ease;
+      }
+
+      .button:hover {
+        background-color: #a77bc4;
+        color: #ffffff;
+        transform: translateY(-3px);
+      }
+
+      /* SKILLS */
+      #skills ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        list-style: none;
+        max-width: 1000px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      #skills li {
+        background-color: #1a1a1e;
+        padding: 30px;
+        width: 180px;
+        border-radius: 12px;
+        font-size: 24px;
+        font-weight: bold;
+        text-align: center;
+        border: 2px solid #252529;
+        transition: all 0.3s ease;
+      }
+
+      #skills li:hover {
+        color: #bc92d9;
+        border-color: #bc92d9;
+        transform: translateY(-10px);
+      }
+
+      /* EDUCATION */
+      #education .edu-wrap {
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      #education div.edu-box {
+        background-color: #1a1a1e;
+        padding: 25px;
+        border-radius: 8px;
+        border-left: 5px solid #bc92d9; 
+        margin-bottom: 25px;
+        width: 100%;
+      }
+
+      #education h3 {
+        color: #ffffff;
+      }
+
+      #education p {
+        color: #cbd5e0;
+      }
+
+      /* PROJECTS */
+      #projects ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+        list-style: none;
+        max-width: 1100px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      #projects li {
+        background-color: #1a1a1e;
+        padding: 35px;
+        border-radius: 8px;
+        width: 320px;
+        max-width: 100%; 
+        border-bottom: 4px solid transparent;
+        transition: all 0.3s ease;
+      }
+
+      #projects li h3 {
+        margin-bottom: 15px;
+        color: #ffffff;
+        font-size: 22px;
+      }
+
+      #projects li p {
+        color: #cbd5e0;
+      }
+
+      #projects li:hover {
+        transform: translateY(-8px);
+        border-bottom-color: #bc92d9;
+        background-color: #222227;
+      }
+      
+      #contact p {
+        text-align: center;
+        margin-bottom: 40px;
+        color: #a0aec0;
+        font-size: 18px;
+      }
+
+      #contact-layout {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 40px;
+        max-width: 1000px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      #info-box,
+      #form-box {
+        flex: 1;
+        min-width: 300px;
+        background-color: #1a1a1e;
+        padding: 35px;
+        border-radius: 8px;
+      }
+
+      #contact h3 {
+        margin-bottom: 25px;
+        color: #ffffff;
+      }
+
+      #info-box p {
+        margin-bottom: 15px;
+        font-size: 16px;
+        text-align: left; 
+      }
+
+      #contact a {
+        color: #bc92d9;
+        text-decoration: none;
+      }
+
+      #contact a:hover {
+        text-decoration: underline;
+      }
+
+      #form-box div {
+        margin-bottom: 20px;
+      }
+
+      #form-box label {
+        display: block;
+        margin-bottom: 8px;
+        color: #cbd5e0;
+      }
+
+      #form-box input,
+      #form-box textarea {
+        width: 100%;
+        padding: 12px;
+        background-color: #121214;
+        border: 1px solid #252529;
+        border-radius: 4px;
+        color: #ffffff;
+        font-size: 16px;
+        transition: border-color 0.3s;
+      }
+
+      #form-box input:focus,
+      #form-box textarea:focus {
+        border-color: #bc92d9;
+        outline: none;
+      }
+
+      footer {
+        text-align: center;
+        padding: 25px;
+        background-color: #1a1a1e;
+        color: #718096;
+        border-top: 2px solid #252529;
+        font-size: 14px;
+      }
+
+      /* Clean Responsive Breakpoints */
+      @media (max-width: 900px) {
+        .profile-img {
+          width: 220px;
+          height: 220px;
+        }
+        section {
+          padding: 100px 6% 40px 6%;
+        }
+        .section-title {
+          font-size: 32px; /* Slightly scales down text for tablets */
+        }
+      }
+
+      @media (max-width: 768px) {
+        header {
+          flex-direction: column;
+          gap: 15px;
+          padding: 15px 5%;
+        }
+        section {
+          padding-top: 40px;
+        }
+        nav a {
+          margin: 0 10px;
+        }
+        #about h1 {
+          font-size: 36px;
+        }
+        .section-title {
+          font-size: 28px; /* Clean mobile heading sizing */
+        }
+        #skills li {
+          width: 100%; 
+          max-width: 250px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">SHASTIKA.</div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section id="about">
+      <h1>Hi, I'm <span class="highlight">Shastika Timilsina</span></h1>
+      <h3> B.Sc. CSIT Student at Kathford International College</h3>
+      <p>
+        I am currently in my 4th semester, passionate about building things on
+        the web, and creating user-friendly websites by growing one project at a time. <b>Welcome to my digital
+        space!</b>
+      </p>
+      <a href="#contact" class="button">Let's Connect</a>
+      
+      <div class="profile-image-box">
+        <img src="me.jpeg" alt="Shastika Timilsina" class="profile-img" />
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-title">My Skills</h2>
+      <hr class="title-line"> 
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>C</li>
+        <li>C++</li>
+        <li>SQL</li>
+      </ul>
+    </section>
+
+    <section id="education">
+      <h2 class="section-title">Education</h2>
+      <hr class="title-line"> 
+      <div class="edu-wrap">
+        <div class="edu-box">
+          <h3>Bachelor (B.Sc. CSIT)</h3>
+          <p style="color: #bc92d9; font-weight: 500; margin-top: 5px;">Kathford International College</p>
+          <p>Currently in 4th Semester</p>
+        </div>
+        <div class="edu-box">
+          <h3>+2 (Science with CS)</h3>
+          <p style="color: #bc92d9; font-weight: 500; margin-top: 5px;">DAV SKVB</p>
+        </div>
+        <div class="edu-box">
+          <h3>SEE</h3>
+          <p style="color: #bc92d9; font-weight: 500; margin-top: 5px;">Radiant Public Boarding School</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <hr class="title-line"> 
+      <ul>
+        <li>
+          <h3>Student Management System</h3>
+          <p>
+            A system designed to manage and organize student records
+            efficiently.
+          </p>
+        </li>
+        <li>
+          <h3>Personal Portfolio Website</h3>
+          <p>
+            A stylish, responsive portfolio built using basic HTML and CSS to
+            showcase my skills.
+          </p>
+        </li>
+        <li>
+          <h3>Library Database Project</h3>
+          <p>
+            A backend-focused database project to track, issue, and manage
+            library books using SQL.
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Let's Connect</h2>
+      <hr class="title-line"> 
+      <p>
+        If you want to design a website, project, or any CSIT-related work done, feel free
+        to reach out or fill out the form below.
+      </p>
+      
+      <div id="contact-layout">
+        <div id="info-box">
+          <h3>Contact Information</h3>
+          <p>
+            <strong>Email:</strong>
+            <a href="mailto:shastika8694@gmail.com">shastika8694@gmail.com</a>
+          </p>
+          <p>
+            <strong>Phone:</strong>
+            <a href="tel:+9779840208694">+977-9840208694</a>
+          </p>
+          <p>
+            <strong>LinkedIn:</strong>
+            <a href="#" target="_blank">Visit My LinkedIn</a>
+          </p>
+          <p><strong>Address:</strong> Kathmandu, Nepal</p>
+        </div>
+        
+        <form id="form-box" action="#" method="POST">
+          <h3>Send a Message</h3>
+          <div>
+            <label for="name">Name</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Your Name"
+              required
+            />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Your Email"
+              required
+            />
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              placeholder="Your Message or Program Details"
+              required
+            ></textarea>
+          </div>
+          
+          <button type="submit" class="button">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 Shastika Timilsina. Built Using HTML and CSS.</p>
+    </footer>
+  </body>
+</html>
