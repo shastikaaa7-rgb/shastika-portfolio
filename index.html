@@ -66,16 +66,31 @@
         justify-content: center;
       }
 
+      /* UPDATED HERO SECTION STYLES */
       #about {
         padding-top: 140px; 
-        text-align: center; 
-        max-width: 800px;   
+        max-width: 1100px;   
         margin: 0 auto;     
-        display: block;     
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+      }
+
+      .hero-content-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 50px;
+        width: 100%;
+      }
+
+      .hero-text {
+        flex: 1;
+        text-align: left;
       }
 
       #about h1 {
-        font-size: 45px;
+        font-size: 48px;
         margin-bottom: 15px;
         line-height: 1.2;
       }
@@ -89,17 +104,37 @@
       #about p {
         color: #cbd5e0;
         font-size: 18px;
-        margin-bottom: 30px;
       }
 
       .profile-image-box {
-        margin-top: 40px; 
+        flex-shrink: 0;
       }
 
-      /* Fixed section titles being too small */
+      .profile-img {
+        width: 380px; /* Made the image bigger */
+        height: 380px; /* Made the image bigger */
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #bc92d9;
+        box-shadow: 0 8px 25px rgba(188, 146, 217, 0.2);
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+      }
+
+      .profile-img:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(188, 146, 217, 0.35);
+      }
+
+      .hero-action-box {
+        text-align: center;
+        width: 100%;
+        margin-top: 20px;
+      }
+
+      /* SECTION TITLE STYLES */
       .section-title {
         text-align: center;
-        font-size: 36px; /* Increased from base size for prominence */
+        font-size: 36px; 
         font-weight: bold;
         letter-spacing: 0.5px;
       }
@@ -111,21 +146,6 @@
         border-radius: 2px;
         margin: 12px auto 45px auto; 
         border: none; 
-      }
-
-      .profile-img {
-        width: 320px;
-        height: 320px;
-        border-radius: 50%;
-        object-fit: cover;
-        border: 4px solid #bc92d9;
-        box-shadow: 0 8px 25px rgba(188, 146, 217, 0.2);
-        transition: transform 0.4s ease, box-shadow 0.4s ease;
-      }
-
-      .profile-img:hover {
-        transform: translateY(-10px);
-        box-shadow: 0 15px 35px rgba(188, 146, 217, 0.35);
       }
 
       .button {
@@ -324,15 +344,23 @@
 
       /* Clean Responsive Breakpoints */
       @media (max-width: 900px) {
+        .hero-content-wrapper {
+          flex-direction: column-reverse; /* Put image on top on smaller tablets/mobile */
+          text-align: center;
+          gap: 30px;
+        }
+        .hero-text {
+          text-align: center;
+        }
         .profile-img {
-          width: 220px;
-          height: 220px;
+          width: 280px;
+          height: 280px;
         }
         section {
           padding: 100px 6% 40px 6%;
         }
         .section-title {
-          font-size: 32px; /* Slightly scales down text for tablets */
+          font-size: 32px; 
         }
       }
 
@@ -352,7 +380,7 @@
           font-size: 36px;
         }
         .section-title {
-          font-size: 28px; /* Clean mobile heading sizing */
+          font-size: 28px; 
         }
         #skills li {
           width: 100%; 
@@ -374,17 +402,23 @@
     </header>
 
     <section id="about">
-      <h1>Hi, I'm <span class="highlight">Shastika Timilsina</span></h1>
-      <h3> B.Sc. CSIT Student at Kathford International College</h3>
-      <p>
-        I am currently in my 4th semester, passionate about building things on
-        the web, and creating user-friendly websites by growing one project at a time. <b>Welcome to my digital
-        space!</b>
-      </p>
-      <a href="#contact" class="button">Let's Connect</a>
-      
-      <div class="profile-image-box">
-        <img src="me.jpeg" alt="Shastika Timilsina" class="profile-img" />
+      <div class="hero-content-wrapper">
+        <div class="hero-text">
+          <h1>Hi, I'm <span class="highlight">Shastika Timilsina</span></h1>
+          <h3>B.Sc. CSIT Student at Kathford International College</h3>
+          <p>
+            I am currently in my 4th semester, passionate about building things on
+            the web, and creating user-friendly websites by growing one project at a time. <b>Welcome to my digital space!</b>
+          </p>
+        </div>
+        
+        <div class="profile-image-box">
+          <img src="me.jpeg" alt="Shastika Timilsina" class="profile-img" />
+        </div>
+      </div>
+
+      <div class="hero-action-box">
+        <a href="#contact" class="button">Let's Connect</a>
       </div>
     </section>
 
