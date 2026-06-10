@@ -66,27 +66,28 @@
         justify-content: center;
       }
 
-      /* UPDATED HERO SECTION STYLES */
+
       #about {
         padding-top: 140px; 
-        max-width: 1100px;   
-        margin: 0 auto;     
+        max-width: 100%;   
+        margin: 0;     
         display: flex;
         flex-direction: column;
         gap: 40px;
+        width: 100%;
       }
 
       .hero-content-wrapper {
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        justify-content: space-between; 
         gap: 50px;
         width: 100%;
       }
 
       .hero-text {
         flex: 1;
-        text-align: left;
+        text-align: left; 
       }
 
       #about h1 {
@@ -108,11 +109,13 @@
 
       .profile-image-box {
         flex-shrink: 0;
+        display: flex;
+        justify-content: flex-end; 
       }
 
       .profile-img {
-        width: 380px; /* Made the image bigger */
-        height: 380px; /* Made the image bigger */
+        width: 380px; 
+        height: 380px; 
         border-radius: 50%;
         object-fit: cover;
         border: 4px solid #bc92d9;
@@ -126,12 +129,11 @@
       }
 
       .hero-action-box {
-        text-align: center;
+        text-align: center; 
         width: 100%;
         margin-top: 20px;
       }
 
-      /* SECTION TITLE STYLES */
       .section-title {
         text-align: center;
         font-size: 36px; 
@@ -147,6 +149,7 @@
         margin: 12px auto 45px auto; 
         border: none; 
       }
+
 
       .button {
         display: inline-block;
@@ -168,7 +171,13 @@
         transform: translateY(-3px);
       }
 
-      /* SKILLS */
+      .hero-btn {
+        padding: 18px 45px;
+        font-size: 18px;
+        letter-spacing: 0.5px;
+      }
+
+      
       #skills ul {
         display: flex;
         flex-wrap: wrap;
@@ -198,7 +207,7 @@
         transform: translateY(-10px);
       }
 
-      /* EDUCATION */
+      
       #education .edu-wrap {
         width: 100%;
         max-width: 800px;
@@ -222,7 +231,7 @@
         color: #cbd5e0;
       }
 
-      /* PROJECTS */
+    
       #projects ul {
         display: flex;
         flex-wrap: wrap;
@@ -342,15 +351,17 @@
         font-size: 14px;
       }
 
-      /* Clean Responsive Breakpoints */
       @media (max-width: 900px) {
         .hero-content-wrapper {
-          flex-direction: column-reverse; /* Put image on top on smaller tablets/mobile */
+          flex-direction: column-reverse; 
           text-align: center;
           gap: 30px;
         }
         .hero-text {
           text-align: center;
+        }
+        .profile-image-box {
+          justify-content: center;
         }
         .profile-img {
           width: 280px;
@@ -418,7 +429,7 @@
       </div>
 
       <div class="hero-action-box">
-        <a href="#contact" class="button">Let's Connect</a>
+        <a href="#contact" class="button hero-btn">Let's Connect</a>
       </div>
     </section>
 
@@ -508,7 +519,7 @@
           <p><strong>Address:</strong> Kathmandu, Nepal</p>
         </div>
         
-        <form id="form-box" action="#" method="POST">
+        <form id="form-box" action="#" method="GET">
           <h3>Send a Message</h3>
           <div>
             <label for="name">Name</label>
